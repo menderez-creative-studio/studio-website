@@ -371,7 +371,7 @@
       <div class="m-block">
         <div class="m-tag">Art. 13 & 14 DSGVO · Kontaktformular</div>
         <h3>Kontaktformular & E-Mail</h3>
-        <p>Bei Kontaktaufnahme werden die übermittelten Daten (Name, E-Mail, gewählte Leistungen, Nachricht) ausschließlich zur Bearbeitung der Anfrage genutzt. Das Formular sendet die Daten über den Dienst <strong>FormSubmit</strong> (formsubmit.co) als technischen Dienstleister, der sie per E-Mail an mich weiterleitet. Dabei werden die Daten über dessen Server verarbeitet, möglicherweise auch außerhalb der EU. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. a (Einwilligung durch Absenden des Formulars). Ich lösche die Anfrage, sobald sie abgeschlossen ist und keine gesetzliche Aufbewahrungspflicht besteht. Alternativ kannst du mir jederzeit direkt per E-Mail schreiben.</p>
+        <p>Bei Kontaktaufnahme werden die übermittelten Daten (Name, E-Mail, gewählte Leistungen, Nachricht) ausschließlich zur Bearbeitung der Anfrage genutzt. Das Formular sendet die Daten über den Dienst <strong>Web3Forms</strong> (web3forms.com) als technischen Dienstleister, der sie per E-Mail an mich weiterleitet. Dabei werden die Daten über dessen Server verarbeitet, möglicherweise auch außerhalb der EU. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. a (Einwilligung durch Absenden des Formulars). Ich lösche die Anfrage, sobald sie abgeschlossen ist und keine gesetzliche Aufbewahrungspflicht besteht. Alternativ kannst du mir jederzeit direkt per E-Mail schreiben.</p>
       </div>
 
       <div class="m-divider"></div>
@@ -473,7 +473,7 @@ const faqs=[
   {q:'Wie kann ich die Zusammenarbeit beenden?',a:'Formlos per E-Mail mit der vertraglich vereinbarten Frist (üblich: zum Monatsende) — ohne versteckte Bindungsfristen.'},
   {q:'Was ist bei der laufenden Auftrittspflege enthalten?',a:'Inhaltliche Aktualisierungen, technische Wartung, Backups, Social-Media-Beiträge und ein monatlicher kurzer Bericht. Sonderwünsche werden transparent extra kalkuliert.'},
   {q:'Brauche ich als Kunde selbst ein Impressum?',a:'Ja — sobald deine Webseite geschäftsmäßig genutzt wird, bist du nach § 5 DDG dazu verpflichtet. Ich helfe dir beim Erstellen.'},
-  {q:'Was passiert mit meinen Kontaktdaten (DSGVO)?',a:'Übermittelte Daten werden nur zur Bearbeitung der Anfrage genutzt und nach Abschluss gelöscht. Das Formular läuft über den Dienstleister FormSubmit, Details stehen in der Datenschutzerklärung. Rechtsgrundlage: Art. 6 I lit. b DSGVO.'},
+  {q:'Was passiert mit meinen Kontaktdaten (DSGVO)?',a:'Übermittelte Daten werden nur zur Bearbeitung der Anfrage genutzt und nach Abschluss gelöscht. Das Formular läuft über den Dienstleister Web3Forms, Details stehen in der Datenschutzerklärung. Rechtsgrundlage: Art. 6 I lit. b DSGVO.'},
   {q:'Benötigst du eine Vollmacht für meine Kanäle?',a:'Ja, sofern ich direkt in deinem Namen veröffentlichen soll. Die schriftliche Vollmacht legt genau fest, was ich darf — du behältst die volle Kontrolle und kannst jederzeit widerrufen.'}
 ];
 const fl=document.getElementById('faq-list');
@@ -495,13 +495,13 @@ document.getElementById('contactForm').addEventListener('submit',async function(
   const btn=this.querySelector('button[type=submit]');
   btn.disabled=true;
   try{
-    const r=await fetch('https://formsubmit.co/ajax/menderez.schmidt@icloud.com',{
+    const r=await fetch('https://api.web3forms.com/submit',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'Projektanfrage von '+name,_replyto:email,_template:'table',_captcha:'false',Name:name,'E-Mail':email,Leistungen:sNames,Nachricht:msg})
+      body:JSON.stringify({access_key:'78d1352f-9fd4-4c04-ab7e-fb75fc07c9c5',subject:'Projektanfrage von '+name,from_name:'Kontaktformular Webseite',name:name,email:email,leistungen:sNames,message:msg})
     });
     const d=await r.json();
-    if(!r.ok||String(d.success)==='false')throw new Error('fail');
+    if(!r.ok||d.success!==true)throw new Error('fail');
     st.className='ok';st.textContent='Danke, deine Anfrage ist angekommen. Ich melde mich in der Regel innerhalb von 1–2 Werktagen.';
     this.reset();
   }catch(err){
