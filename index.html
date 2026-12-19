@@ -27,30 +27,10 @@
   .nav-cta:hover{background:var(--blue)}
   @media(max-width:760px){.nav-links{display:none}}
 
-  /* HERO */
-  #home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:6rem 2rem 3rem;background:linear-gradient(180deg,#fff 0%,#fbfbfd 100%)}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;animation:drift 10s ease-in-out infinite}
-  .blob1{width:420px;height:420px;background:#a5c8ff;top:-120px;left:-100px}
-  .blob2{width:380px;height:380px;background:#ffd9ec;bottom:-100px;right:-80px;animation-delay:3s}
-  @keyframes drift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.05)}}
-  .eyebrow{position:relative;z-index:1;font-size:.95rem;color:var(--blue);font-weight:600;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .1s forwards}
-  h1.hero-title{position:relative;z-index:1;font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;opacity:0;animation:fadeUp .8s .25s forwards}
-  .hero-sub{position:relative;z-index:1;font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);max-width:580px;margin:1.3rem auto 2.2rem;font-weight:400;opacity:0;animation:fadeUp .8s .4s forwards}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-  .hero-btns{position:relative;z-index:1;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s .55s forwards}
-  .quote-strip{position:relative;z-index:1;margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--gray2);max-width:700px;width:100%}
-  .quote-strip blockquote{font-size:1.1rem;font-style:italic;color:var(--muted);line-height:1.6}
-  .quote-strip cite{display:block;margin-top:.6rem;font-size:.85rem;font-style:normal;color:#aaa}
-  .q-controls{display:flex;gap:.8rem;justify-content:center;margin-top:1rem}
-  .q-dot{width:7px;height:7px;border-radius:50%;background:var(--gray2);cursor:pointer;transition:.25s}
-  .q-dot.active{background:var(--blue);width:18px;border-radius:4px}
-  .btn{padding:.85rem 1.9rem;border-radius:999px;font-size:1rem;font-weight:500;cursor:pointer;border:none;transition:.25s;display:inline-block}
+  .hero-btns{display:flex;flex-wrap:wrap}
+  .btn{cursor:pointer;display:inline-block;transition:background .2s}
   .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-d);transform:translateY(-2px)}
-  .btn-ghost{background:var(--gray2);color:var(--black)}
-  .btn-ghost:hover{background:#dcdce2}
-  .scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.4rem;animation:bob 2s infinite}
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+  .btn-primary:hover{background:var(--blue-d)}
 
   /* SECTIONS */
   section{padding:6rem 0}
@@ -59,26 +39,14 @@
   .section-eyebrow{color:var(--blue);font-weight:600;font-size:.9rem;margin-bottom:.6rem}
   .section-title{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:700;letter-spacing:-.02em}
   .section-sub{color:var(--muted);font-size:1.05rem;max-width:540px;margin:.9rem auto 0}
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.visible{opacity:1;transform:none}
 
   /* ABOUT */
   .about-wrap{display:grid;grid-template-columns:160px 1fr;gap:3rem;align-items:center}
-  .avatar-circle{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#0071e3,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:3.4rem;color:#fff;font-weight:600;box-shadow:0 20px 50px rgba(0,113,227,.25)}
   .about-text p{font-size:1.05rem;line-height:1.8;color:var(--text2);margin-bottom:1rem}
-  @media(max-width:700px){.about-wrap{grid-template-columns:1fr;text-align:center}.avatar-circle{margin:0 auto}}
 
   /* SERVICES */
-  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem}
-  .service-card{background:#fff;border:1px solid var(--gray2);border-radius:20px;padding:2rem 1.7rem;cursor:pointer;transition:.3s;position:relative;display:flex;flex-direction:column;gap:.8rem}
-  .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
-  .service-card.selected{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15);background:#f5fafe}
-  .service-icon{font-size:2.1rem}
-  .service-card h3{font-size:1.1rem;font-weight:600}
-  .service-card p{color:var(--muted);font-size:.9rem;line-height:1.55;flex-grow:1}
-  .service-flex-badge{display:inline-block;font-size:.72rem;font-weight:600;color:var(--blue);background:rgba(0,113,227,.1);padding:.25rem .65rem;border-radius:999px;width:fit-content}
-  .select-indicator{position:absolute;top:1.2rem;right:1.2rem;width:24px;height:24px;border-radius:50%;border:2px solid var(--gray2);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:.25s;color:transparent}
-  .service-card.selected .select-indicator{background:var(--blue);border-color:var(--blue);color:#fff}
+  .select-indicator{display:flex;align-items:center;justify-content:center}
+  .service-card.selected .select-indicator{background:var(--blue);color:#fff}
 
   /* HOW */
   .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
@@ -146,13 +114,100 @@
   .m-block a{color:var(--blue)}
   .law-ref{display:inline-flex;align-items:center;font-size:.75rem;background:rgba(0,113,227,.07);color:var(--blue);padding:.22rem .65rem;border-radius:999px;font-weight:600;margin:.2rem .2rem 0 0}
   .m-divider{height:1px;background:var(--gray2);margin:1.5rem 0}
+  /* Studio visual system */
+  :root{
+    --black:#141621;--white:#fff;--gray:#f2f4fa;--gray2:#cdd2df;
+    --blue:#243dcc;--blue-d:#18298f;--muted:#535a71;--text2:#30374b;
+    --paper:#f8f9fd;--gutter:clamp(1.25rem,5vw,4.25rem);
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  body{background:var(--paper);overflow-x:clip}
+  .container,nav .nav-inner,.footer-inner{max-width:1320px;padding-inline:var(--gutter)}
+  section{padding:clamp(3.75rem,7.5vw,7rem) 0;scroll-margin-top:4.75rem}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  nav,nav.scrolled{position:sticky;top:0;padding:.75rem 0;background:var(--paper);backdrop-filter:none;border-bottom:1px solid var(--gray2);box-shadow:none}
+  nav .nav-inner{gap:1rem}
+  .logo{display:inline-flex;align-items:center;gap:.7rem;font-size:.92rem;line-height:1.15;letter-spacing:-.015em}
+  .logo-mark{display:grid;place-items:center;width:2rem;height:2rem;flex:none;align-self:center;background:var(--blue);color:white;font:700 .64rem var(--mono)}
+  .nav-links a{opacity:1;color:var(--muted)}
+  .nav-cta{background:var(--black);border-radius:3px;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+  .nav-links a:hover,.footer-btn:hover{text-decoration:underline;text-underline-offset:.25em}
+  #home{display:block;text-align:left;min-height:0;padding:clamp(2.5rem,6.4vw,6.5rem) 0;background:var(--paper);border-bottom:1px solid var(--gray2)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+  .eyebrow,.section-eyebrow,.step-num,.service-index,.hero-art figcaption{font:700 .75rem/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+  .eyebrow,.section-eyebrow{color:var(--blue);margin-bottom:1rem}
+  h1.hero-title{font-size:clamp(3rem,6.8vw,7rem);font-weight:750;letter-spacing:-.053em;line-height:.94;margin-left:-.045em}
+  .hero-title span{display:block;color:var(--blue)}
+  .hero-sub{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.62;margin:1.55rem 0 1.7rem;max-width:38rem;color:var(--text2)}
+  .hero-btns{justify-content:flex-start;gap:.65rem}
+  .btn{border-radius:3px;border:1px solid transparent;font-family:inherit;font-size:.93rem;font-weight:650;line-height:1.25;padding:.8rem 1.15rem;min-height:44px}
+  .btn-primary:hover{transform:none}
+  .btn-ghost{color:var(--black);background:none;border-color:var(--gray2)}
+  .btn-ghost:hover{background:var(--gray)}
+  .hero-art{padding:0;margin:0;background:var(--blue);color:#fff;min-width:0}
+  .hero-art svg{display:block;width:100%;height:auto}
+  .hero-art figcaption{display:flex;justify-content:space-between;gap:.5rem;padding:.7rem .85rem;border-top:1px solid #a4b0ff;color:#fff;font-size:.61rem}
+  .gray-bg{background:var(--gray)}
+  .section-head{text-align:left;margin-bottom:clamp(1.5rem,4vw,3rem)}
+  .section-title{font-size:clamp(2rem,5vw,4rem);font-weight:750;line-height:1.04;letter-spacing:-.055em;max-width:19ch;text-wrap:balance}
+  .section-sub{color:var(--text2);margin:1rem 0 0;line-height:1.55}
+  #leistungen .section-title{max-width:24ch}
+  .about-wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,5vw,5rem);text-align:left;align-items:start}
+  .about-text{max-width:60ch}
+  .about-text p{line-height:1.7}
+  .services-grid,.how-grid{display:grid;gap:0;border-top:1px solid var(--gray2)}
+  .service-card{display:grid;grid-template-columns:2.25rem minmax(0,1fr) minmax(0,1.1fr) 2rem;align-items:center;gap:clamp(.6rem,2.5vw,2.2rem);width:100%;border:0;border-bottom:1px solid var(--gray2);border-radius:0;background:transparent;text-align:left;color:var(--black);font-family:inherit;padding:1.15rem .8rem;min-height:74px;transition:background .16s}
+  .service-card:hover{transform:none;box-shadow:none;background:#e7ebfa}
+  .service-card.selected{box-shadow:none;border-color:var(--gray2);background:#e0e7ff}
+  .service-card:focus-visible{position:relative;z-index:2;outline-offset:-3px}
+  .service-index{color:var(--blue)}
+  .service-name{font-size:clamp(1.05rem,2.1vw,1.45rem);line-height:1.15;font-weight:700;letter-spacing:-.022em}
+  .service-desc{font-size:.94rem;color:var(--text2);line-height:1.5}
+  .select-indicator{position:static;width:2rem;height:2rem;border:1px solid var(--blue);border-radius:3px;color:var(--blue);font-size:1.04rem}
+  .how-grid{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--gray2)}
+  .how-card{border:0;border-right:1px solid var(--gray2);border-radius:0;background:none;padding:1.45rem 1.4rem 1.55rem;gap:.55rem}
+  .how-card:first-child{padding-left:0}
+  .how-card:last-child{border-right:0}
+  .how-card h3{font-size:1.3rem;letter-spacing:-.025em}
+  #kontakt .container{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.25rem,5vw,5rem)}
+  #kontakt .section-head{margin-bottom:0}
+  .contact-wrap{width:100%;max-width:none}
+  .form-card{padding:clamp(.9rem,3vw,2rem);border-radius:4px;box-shadow:none}
+  .field input,.field textarea{border-radius:3px;color:var(--black);background:var(--paper);font-size:1rem}
+  .form-note{text-align:left}
+  .chip{border-radius:3px;background:#e0e7ff;padding:.3rem .6rem;flex-wrap:wrap}
+  .chip button{min-width:1.65rem;min-height:1.65rem}
+  .faq-list{max-width:none;margin:0;gap:0;border-top:1px solid var(--gray2)}
+  .faq-item{background:none;border:none;border-bottom:1px solid var(--gray2);border-radius:0}
+  .faq-q{padding:1.25rem .65rem;text-wrap:pretty}
+  .faq-q:focus-visible{outline-offset:-3px}
+  .faq-a-inner{max-width:75ch;padding:0 .65rem 1.25rem}
+  .footer-btn,.footer-copy a{color:#d2d6e6}
+  footer :focus-visible{outline-color:#a9b7ff}
+  @media(max-width:760px){
+    section{scroll-margin-top:6.8rem}
+    nav .nav-inner{display:grid;grid-template-columns:1fr auto;gap:.4rem .75rem}
+    .nav-links{display:flex;justify-content:space-between;gap:.4rem;grid-column:1/-1;grid-row:2;font-size:.8rem}
+    .nav-links a{display:flex;align-items:center;min-height:36px}
+    .hero-grid,.about-wrap,#kontakt .container{grid-template-columns:minmax(0,1fr)}
+    .hero-title{overflow-wrap:anywhere}
+    .hero-art{width:min(100%,32rem)}
+    .service-card{grid-template-columns:1.45rem minmax(0,1fr) 2rem;gap:.28rem .6rem;padding:1rem .3rem}
+    .service-name{grid-column:2}
+    .service-desc{grid-column:2;grid-row:2}
+    .select-indicator{grid-column:3;grid-row:1/3}
+    .how-grid{grid-template-columns:1fr}
+    .how-card,.how-card:first-child{border:0;border-bottom:1px solid var(--gray2);padding:1.2rem 0}
+    .how-card:last-child{border-bottom:0}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
 <nav id="navbar">
   <div class="nav-inner">
-    <div class="logo">Menderez Creative Studio</div>
+    <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true">MS</span><span>Menderez Creative Studio</span></a>
     <div class="nav-links">
       <a href="#leistungen">Leistungen</a>
       <a href="#ueber">Über mich</a>
@@ -165,30 +220,38 @@
 
 <!-- HERO -->
 <section id="home">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="eyebrow">Design · Text · Video · Web</div>
-  <h1 class="hero-title">Menderez Creative Studio</h1>
-  <p class="hero-sub">Ich helfe Menschen und kleinen Unternehmen, ihre Ideen klar, durchdacht und mit Stil umzusetzen — flexibel buchbar, ganz nach deinem Bedarf.</p>
-  <div class="hero-btns">
-    <a href="#leistungen" class="btn btn-primary">Leistungen entdecken</a>
-    <a href="#kontakt" class="btn btn-ghost">Projekt anfragen</a>
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Design · Text · Video · Web</div>
+      <h1 class="hero-title">Menderez <span>Creative Studio</span></h1>
+      <p class="hero-sub">Ich helfe Menschen und kleinen Unternehmen, ihre Ideen klar, durchdacht und mit Stil umzusetzen — flexibel buchbar, ganz nach deinem Bedarf.</p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn btn-primary">Projekt anfragen</a>
+        <a href="#leistungen" class="btn btn-ghost">Leistungen entdecken</a>
+      </div>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 370" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g fill="none" stroke="#aebaff" stroke-opacity=".54" stroke-width="1">
+          <path d="M24 24h432v322H24zM24 56h432M24 314h432M56 24v322m368-322v322M24 185h432M240 24v322"/>
+        </g>
+        <g stroke="#d5ddff" stroke-width="1.2"><path d="M50 56h12m-6-6v12m362-6h12m-6-6v12M50 314h12m-6-6v12m362-6h12m-6-6v12"/></g>
+        <path fill="#fff" d="M103 271V99h28l54 74 54-74h28v172h-38V161l-44 58-44-58v110z"/>
+        <path fill="#b9c7ff" d="M374 99v35h-59l-13 12v11l12 11h36l27 25v53l-27 25h-80v-35h66l8-8v-15l-9-9h-39l-29-27v-49l30-29z"/>
+        <circle cx="401" cy="271" r="6" fill="#fff"/>
+        <g fill="#fff" font-family="monospace" font-size="10" letter-spacing="1.5"><text x="65" y="43">FIG. 01</text><text x="414" y="337" text-anchor="end">MS</text></g>
+      </svg>
+      <figcaption><span>Menderez Creative Studio</span><span>Studiozeichen</span></figcaption>
+    </figure>
   </div>
-  <div class="quote-strip">
-    <blockquote id="q-text"></blockquote>
-    <cite id="q-author"></cite>
-    <div class="q-controls" id="q-dots"></div>
-  </div>
-  <div class="scroll-cue">↓ Scrollen</div>
 </section>
 
 <!-- ABOUT -->
 <section id="ueber">
   <div class="container">
-    <div class="about-wrap reveal">
-      <div class="avatar-circle">MS</div>
+    <div class="about-wrap">
+      <h2 class="section-title">Über mich</h2>
       <div class="about-text">
-        <h2 class="section-title" style="margin-bottom:1rem">Über mich</h2>
         <p>Ich bin Menderez — ich arbeite an der Schnittstelle von Gestaltung, Sprache und Bewegtbild. Mein Ansatz: so wenig wie nötig, so klar wie möglich.</p>
         <p>Ob ein durchdachtes Design, eine präzise wissenschaftliche Arbeit, ein treffsicheres Skript oder ein Video mit Schnitt und Timing — ich passe mich deinem Projekt an, nicht umgekehrt.</p>
         <p>Besonders kleine Unternehmen begleite ich gerne langfristig: von der ersten Webseite bis zur laufenden Pflege des gesamten Internetauftritts.</p>
@@ -200,26 +263,26 @@
 <!-- LEISTUNGEN -->
 <section id="leistungen" class="gray-bg">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div class="section-eyebrow">Leistungen</div>
       <h2 class="section-title">Flexibel buchbar.<br>Genau auf dich zugeschnitten.</h2>
       <p class="section-sub">Wähle eine oder mehrere Leistungen — ich melde mich mit einem passenden Vorschlag.</p>
     </div>
-    <div class="services-grid reveal" id="services-grid"></div>
+    <div class="services-grid" id="services-grid"></div>
   </div>
 </section>
 
 <!-- ABLAUF -->
 <section id="ablauf">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div class="section-eyebrow">Ablauf</div>
       <h2 class="section-title">Drei Schritte zu deinem Projekt</h2>
     </div>
-    <div class="how-grid reveal">
-      <div class="how-card"><div class="step-num">SCHRITT 01</div><div style="font-size:2rem">💬</div><h3 style="font-weight:600">Anfrage</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Du wählst deine gewünschten Leistungen und beschreibst kurz dein Projekt.</p></div>
-      <div class="how-card"><div class="step-num">SCHRITT 02</div><div style="font-size:2rem">📝</div><h3 style="font-weight:600">Konzept</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Ich melde mich mit einem klaren, unverbindlichen Vorschlag inklusive Zeitrahmen.</p></div>
-      <div class="how-card"><div class="step-num">SCHRITT 03</div><div style="font-size:2rem">🚀</div><h3 style="font-weight:600">Umsetzung</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Wir setzen das Projekt gemeinsam um — mit regelmäßigen Updates und direktem Kontakt.</p></div>
+    <div class="how-grid">
+      <div class="how-card"><div class="step-num">SCHRITT 01</div><h3 style="font-weight:600">Anfrage</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Du wählst deine gewünschten Leistungen und beschreibst kurz dein Projekt.</p></div>
+      <div class="how-card"><div class="step-num">SCHRITT 02</div><h3 style="font-weight:600">Konzept</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Ich melde mich mit einem klaren, unverbindlichen Vorschlag inklusive Zeitrahmen.</p></div>
+      <div class="how-card"><div class="step-num">SCHRITT 03</div><h3 style="font-weight:600">Umsetzung</h3><p style="color:var(--muted);font-size:.92rem;line-height:1.55">Wir setzen das Projekt gemeinsam um — mit regelmäßigen Updates und direktem Kontakt.</p></div>
     </div>
   </div>
 </section>
@@ -227,20 +290,20 @@
 <!-- KONTAKT -->
 <section id="kontakt" class="gray-bg">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div class="section-eyebrow">Kontakt</div>
       <h2 class="section-title">Lass uns dein Projekt besprechen</h2>
       <p class="section-sub">Schreib mir direkt — ich antworte in der Regel innerhalb von 1–2 Werktagen.</p>
     </div>
-    <div class="contact-wrap reveal">
+    <div class="contact-wrap">
       <div class="selected-summary" id="selectedSummary"><span class="empty-hint">Noch keine Leistung ausgewählt — du kannst trotzdem schreiben.</span></div>
       <div class="form-card">
         <form id="contactForm">
           <div class="field"><label for="name">Name</label><input type="text" id="name" placeholder="Dein Name" required></div>
           <div class="field"><label for="email">E-Mail</label><input type="email" id="email" placeholder="du@beispiel.de" required></div>
           <div class="field"><label for="message">Nachricht</label><textarea id="message" rows="5" placeholder="Erzähl mir kurz von deinem Projekt..." required></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;text-align:center;margin-top:.5rem">Nachricht senden ✉️</button>
-          <div id="form-status"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;text-align:center;margin-top:.5rem">Nachricht senden</button>
+          <div id="form-status" role="status"></div>
           <p class="form-note">Deine Anfrage geht direkt an mich. Mit dem Absenden stimmst du der Verarbeitung gemäß Datenschutzerklärung zu.</p>
         </form>
       </div>
@@ -251,11 +314,11 @@
 <!-- FAQ -->
 <section id="faq">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div class="section-eyebrow">Häufige Fragen</div>
       <h2 class="section-title">Alles Wichtige auf einen Blick</h2>
     </div>
-    <div class="faq-list reveal" id="faq-list"></div>
+    <div class="faq-list" id="faq-list"></div>
   </div>
 </section>
 
@@ -268,10 +331,10 @@
     </div>
     <div class="footer-links">
       <button class="footer-btn" onclick="openModal('impressum')">
-        <span class="fb-icon">📋</span> Impressum
+        Impressum
       </button>
       <button class="footer-btn" onclick="openModal('datenschutz')">
-        <span class="fb-icon">🔒</span> Datenschutz
+        Datenschutz
       </button>
     </div>
   </div>
@@ -418,49 +481,36 @@
 </div>
 
 <script>
-/* ---- QUOTES ---- */
-const quotes=[
-  {text:'Design ist nicht nur, wie etwas aussieht — Design ist, wie es funktioniert.',author:'Steve Jobs'},
-  {text:'Gutes Design ist so wenig Design wie möglich.',author:'Dieter Rams'},
-  {text:'Einfachheit ist die höchste Form der Raffinesse.',author:'Leonardo da Vinci'},
-  {text:'Die Details sind nicht die Details — sie machen das Design.',author:'Charles Eames'},
-  {text:'Einfachheit ist der Schlüssel zu wahrer Eleganz.',author:'Coco Chanel'},
-  {text:'Gutes Design ist ehrlich.',author:'Dieter Rams'}
-];
-let qi=0,qtimer;
-const qtEl=document.getElementById('q-text'),qaEl=document.getElementById('q-author'),qdEl=document.getElementById('q-dots');
-quotes.forEach((_,i)=>{const d=document.createElement('div');d.className='q-dot'+(i===0?' active':'');d.addEventListener('click',()=>goQ(i));qdEl.appendChild(d);});
-function goQ(i){qi=i;qtEl.textContent=quotes[qi].text;qaEl.textContent='— '+quotes[qi].author;document.querySelectorAll('.q-dot').forEach((d,j)=>d.classList.toggle('active',j===qi));}
-goQ(0);
-qtimer=setInterval(()=>goQ((qi+1)%quotes.length),5500);
-
 /* ---- SERVICES ---- */
 const services=[
-  {id:'design',icon:'🎨',title:'Design',desc:'Cleanes, modernes Design für Marken, die auffallen wollen — von Logo bis Layout.'},
-  {id:'texten',icon:'✍️',title:'Texten & Wissenschaftliches Arbeiten',desc:'Präzise, klar strukturierte Texte — von Hausarbeiten bis Abschlussarbeiten.'},
-  {id:'skripte',icon:'🎬',title:'Skripten',desc:'Durchdachte Skripte für Videos, Präsentationen oder Social-Media-Content.'},
-  {id:'video',icon:'🎞️',title:'Videoschnitt',desc:'Professioneller Schnitt mit Gefühl für Timing, Rhythmus und Story.'},
-  {id:'web',icon:'🌐',title:'Webseite & Internetauftrittspflege',desc:'Erstellung und laufende Betreuung — speziell für kleine Unternehmen.'}
+  {id:'design',title:'Design',desc:'Cleanes, modernes Design für Marken, die auffallen wollen — von Logo bis Layout.'},
+  {id:'texten',title:'Texten & Wissenschaftliches Arbeiten',desc:'Präzise, klar strukturierte Texte — von Hausarbeiten bis Abschlussarbeiten.'},
+  {id:'skripte',title:'Skripten',desc:'Durchdachte Skripte für Videos, Präsentationen oder Social-Media-Content.'},
+  {id:'video',title:'Videoschnitt',desc:'Professioneller Schnitt mit Gefühl für Timing, Rhythmus und Story.'},
+  {id:'web',title:'Webseite & Internetauftrittspflege',desc:'Erstellung und laufende Betreuung — speziell für kleine Unternehmen.'}
 ];
 let selected=[];
 const sg=document.getElementById('services-grid');
-services.forEach(s=>{
-  const c=document.createElement('div');c.className='service-card';c.dataset.id=s.id;
-  c.innerHTML=`<div class="select-indicator">✓</div><div class="service-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><span class="service-flex-badge">Flexibel buchbar</span>`;
+services.forEach((s,i)=>{
+  const c=document.createElement('button');c.type='button';c.className='service-card';c.dataset.id=s.id;
+  c.setAttribute('aria-pressed','false');c.setAttribute('aria-label',s.title);c.setAttribute('aria-describedby','desc-'+s.id);
+  const marker=()=>{const active=selected.includes(s.id);c.classList.toggle('selected',active);c.setAttribute('aria-pressed',String(active));c.querySelector('.select-indicator').textContent=active?'✓':'+';};
+  c.addEventListener('selectionupdated',marker);
+  c.innerHTML=`<span class="service-index" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="service-name">${s.title}</span><span class="service-desc" id="desc-${s.id}">${s.desc}</span><span class="select-indicator" aria-hidden="true">+</span>`;
   c.addEventListener('click',()=>{
-    if(selected.includes(s.id)){selected=selected.filter(x=>x!==s.id);c.classList.remove('selected');}
-    else{selected.push(s.id);c.classList.add('selected');}
-    renderSummary();
+    if(selected.includes(s.id)){selected=selected.filter(x=>x!==s.id);}
+    else{selected.push(s.id);}
+    marker();renderSummary();
   });
   sg.appendChild(c);
 });
 function renderSummary(){
   const box=document.getElementById('selectedSummary');
   if(!selected.length){box.innerHTML='<span class="empty-hint">Noch keine Leistung ausgewählt — du kannst trotzdem schreiben.</span>';return;}
-  box.innerHTML=selected.map(id=>{const s=services.find(x=>x.id===id);return`<span class="chip">${s.title}<button type="button" data-remove="${id}">✕</button></span>`;}).join('');
+  box.innerHTML=selected.map(id=>{const s=services.find(x=>x.id===id);return`<span class="chip">${s.title}<button type="button" data-remove="${id}" aria-label="${s.title} entfernen">✕</button></span>`;}).join('');
   box.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
     const id=btn.dataset.remove;selected=selected.filter(x=>x!==id);
-    document.querySelector(`.service-card[data-id="${id}"]`)?.classList.remove('selected');renderSummary();
+    document.querySelector(`.service-card[data-id="${id}"]`)?.dispatchEvent(new Event('selectionupdated'));renderSummary();
   }));
 }
 
@@ -528,10 +578,6 @@ document.addEventListener('keydown',e=>{
   document.body.style.overflow='';
 });
 
-/* ---- NAV + REVEAL ---- */
-window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>40));
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>
